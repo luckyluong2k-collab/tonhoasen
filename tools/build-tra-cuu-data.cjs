@@ -133,7 +133,7 @@ const RULES = [
   [/khung treo trần|ống thép d42|bản mã liên kết khung treo|liên kết khung treo trần/, D('design-41', 'design-42'), ['g1', 'g2', 'ngang', 'hop']],
   [/xà gồ mái|xà gồ c mạ kẽm/, D('design-36', 'design-37'), ['xgc', 'nv', 'sau']],
   [/xà gồ thép hộp/, D('design-36'), ['xgc']],
-  [/20x20x1\.2mm định hình|canopy|alu(minium)?|alcorest/, D('design-22', 'design-12', 'design-13', 'design-7'), ['cano', 'i350', 'i250', 'i150']],
+  [/20x20x1\.2mm định hình|canopy|alu(minium)?|alcorest/, D('design-22', 'design-12', 'design-13', 'design-7'), ['cano', 'i350', 'i250', 'i150', 'aluDo', 'aluBac']],
   [/ốp tôn|tôn vách|vách đầu hồi/, D('design-14', 'design-8'), ['vach', 'vachE', 'vachS']],
   [/sơn bề mặt kim loại|sơn lót chống gỉ/, D('design-25'), ['col', 'i350', 'i250', 'xgc']],
   [/tôn mái|mái tôn|máng xối|úp nóc|diềm mái/, D('design-5', 'design-37'), ['sau', 'nv']],
@@ -174,6 +174,7 @@ for (const it of items) {
 // ---------- Nhóm hạng mục trong mô hình 3D ----------
 const MODEL_GROUPS = [
   { id: 'canopy', name: 'Canopy mặt tiền', layers: ['i350', 'i250', 'i150', 'cano', 'xgc', 'rod', 'col'], find: /canopy|alu|alcorest|vì kèo|xà gồ thép hộp/, dr: ['design-22', 'design-35', 'design-7'] },
+  { id: 'alu', name: 'Cột ốp Alu mới', layers: ['aluDo', 'aluBac', 'col'], find: /alcorest|ốp cột|ốp alu/, dr: ['design-4', 'design-12', 'design-13', 'design-7'] },
   { id: 'cot', name: 'Cột thép, bản mã và bu lông', layers: ['col', 'post', 'plate', 'bolt'], find: /cột thép|bản mã|bu ?l[oô]ng/, dr: ['design-33', 'design-34'] },
   { id: 'bang-hieu', name: 'Khung bảng hiệu', layers: ['sign', 'post', 'i200'], find: /bảng hiệu|biển hiệu|hộp đèn|chữ nổi/, dr: ['design-44', 'design-45', 'design-47'] },
   { id: 'treo-tran', name: 'Khung treo trần gian Home', layers: ['g1', 'g2', 'ngang', 'hop'], find: /khung treo trần|ống thép d42|100x100/, dr: ['design-41', 'design-42'] },

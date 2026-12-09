@@ -201,6 +201,8 @@ i400:{n:'Dầm ngang I-400 hiện hữu nâng lên +4.850 (6 dầm, trục D và
  vachE:{n:'Vách hông trục E mới (C150 ≈1200, +2,0 → +6,45)',c:'#ea580c'},
  vachS:{n:'Vách sau trục 4 mới (C150 ≈1200, +2,0 → +6,45)',c:'#be123c'},
  nv:{n:'Mái giáp nhà NV (bản 10.30): 4 xà gồ dọc + đầu nhà (kèo 01, 02, 2 cột cấy)',c:'#0d9488'},
+ aluDo:{n:'Ốp Alu đỏ EV3001 cột mới (C2, 700×800)',c:'#c8102e'},
+ aluBac:{n:'Ốp Alu bạc EV3010 cột (C1, C3, cột đỡ canopy Ø500)',c:'#b8c0c8'},
  sau:{n:'Mái dôi sau trục 4 (khung D4, D5)',c:'#7c3aed'},
  hop:{n:'Cột hộp đỡ khung treo trần (biên E + đầu trục C)',c:'#a16207'},
  plate:{n:'Bản mã & sườn gia cường',c:'#ea580c'},
@@ -337,6 +339,23 @@ BEAMS.forEach(([y,n])=>{const c=bar('col','I-250×125×6×9',[0,y,.016],[0,y,ZTO
  
 });
 [[XC,YN],[XC,13],[XC,YS],...BEAMS.map(b=>[0,b[0]])].forEach(([x,y],i)=>plate([x,y,.008],.2,.28,.016,UP,i<3?PY:PX,'Bản mã A – chân cột I-250',{spec:'PL-280×200×16',bolt:'Bu lông neo M20, lỗ Ø24 (lệch 4 mm để chỉnh tim)',where:`Chân cột ${i<3?'ngoài sân':'trục 1'}`,note:'Lỗ: 65-150-65 × 50-100-50. Nguồn: TKTC tr.33. (Bảng bản mã ghi 5 tấm – nay trục 1 có 7 cột, cần thêm tấm.)',holes:[[-.05,-.075],[.05,-.075],[-.05,.075],[.05,.075]],bl:.6,boff:-.22}));
+// --- Ốp Alu cột mới: TKTC tr.4 (vị trí, màu), tr.12 (C1, C2), tr.13 (C3, cột đỡ canopy) ---
+// Hình cắt: trục x của hình = dọc trục 1 (ngược chiều y mặt bằng), trục y của hình = hướng ra sân.
+{const ALU_NOTE='Tấm Alu Alcorest ngoài trời dày 3 mm trên khung thép hộp 20×20×1,2 mạ kẽm, ron đen 8 mm tại vị trí giáp mí. Loại ốp gán theo nhãn trên mặt bằng tr.4 – đối chiếu lại tại hiện trường trước khi đặt tấm.';
+ const shp={
+  C2:()=>{const s=new T.Shape();s.moveTo(-.4,-.2);s.lineTo(.4,-.2);s.lineTo(.4,.5);s.lineTo(-.4,.5);s.closePath();return s},
+  C1:()=>{const r=(.25*.25+.18*.18)/(2*.18),cy=.18-r,a0=Math.asin(.25/r);const s=new T.Shape();s.moveTo(-.25,-.42);s.lineTo(.25,-.42);s.lineTo(.25,0);
+   s.absarc(0,cy,r,Math.PI/2-a0,Math.PI/2+a0,false);s.lineTo(-.25,-.42);return s},
+  C3:()=>{const s=new T.Shape();s.absarc(0,0,.25,0,Math.PI*2,false);return s}};
+ const per={C2:2*(.8+.7),C1:.5+2*.42+2*.25*Math.asin(.25/((.25*.25+.18*.18)/(2*.18)))*((.25*.25+.18*.18)/(2*.18))/.25,C3:Math.PI*.5};
+ const LAY={C2:'aluDo',C1:'aluBac',C3:'aluBac'};
+ const put=(x,y,z0,z1,type,name,where)=>{const k=LAY[type];const m=extr(shp[type](),W(x,y,z0),W(x,y,z1),PX,mats[k],groups[k]);
+  const h=z1-z0,area=per[type]*h;stats[k].n++;stats[k].m+=area;
+  m.userData={layer:k,name,spec:type==='C2'?'C2: Alu đỏ EV3001, 700×800':type==='C1'?'C1: Alu bạc EV3010, 600×500 (mặt cong R390)':'Ø500 Alu bạc EV3010',len:0,kg:0,where:`${where}; cao ${z0.toFixed(2)} → ${z1.toFixed(2)}, diện tích ốp ≈ ${area.toFixed(1)} m²`,note:ALU_NOTE};pick.push(m);return m};
+ const T1={"E'":'C2','E':'C2','D':'C3','C':'C2','B':'C1','A + 995':'C1',"A'":'C2'};
+ BEAMS.forEach(([y,n])=>{const t=T1[n];put(0,y,t==='C3'?0:.3,t==='C3'?4.5:4.8,t,`Ốp cột ${t} – trục 1 × ${n}`,`Trục 1 × ${n}`)});
+ [[YN,"E'"],[13,'C'],[YS,"A'"]].forEach(([y,n])=>put(XC,y,0,colTop,'C3',`Ốp cột đỡ mái canopy Ø500 – trục ${n}`,`Tuyến canopy × trục ${n}`));
+}
 // Dầm biên I-200 dọc trục 1: E → E' và A → A' (TKTC tr.35 / HS.Dw tr.1)
 [[25.0+.06,YN-.0625,"E → E'"],[0+.0-.06,YS+.0625,"A → A'"]].forEach(([y1,y2,n])=>bar('i200','I-200×100×5,5×8',[0,y1,ZT-.1],[0,y2,ZT-.1],`Dầm biên I-200 dọc trục 1, đoạn ${n}`,{where:`Trục 1, nối cột hiện hữu sang cột góc mới; đỉnh dầm +5.100 (cao độ giả định ngang dầm canopy)`,note:'Mặt bằng HS.Dw tr.1 & TKTC tr.35 ghi I-200×100×5,5×8 chạy DỌC trục 1 ở 2 đầu (E–E\' và A–A\'). Bảng đặt hàng lại ghi I-200 là "2 cột biển L=5,7 m" – cần thiết kế xác nhận.'}));
 
@@ -642,7 +661,7 @@ function label(txt,pos,sz=1,col='#d1121f'){const c=document.createElement('canva
 const fmt=(v,d=1)=>v.toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
 const vis={};let tot=0;
 $('#layers').innerHTML=Object.keys(L).map(k=>{vis[k]=true;tot+=stats[k].kg;const s=stats[k];
- return `<label class="lay" data-k="${k}"><input type="checkbox" checked><span class="nm"><span class="sw" style="background:${L[k].c}"></span>${L[k].n}<small>${k==='bolt'?s.n+' bộ':k==='weld'?s.n+' đường · '+fmt(s.m)+' m':s.n+' chi tiết'+(s.m?' · '+fmt(s.m)+' m':'')}</small></span><span class="kg">${k==='bolt'||k==='weld'?'':fmt(s.kg,0)+' kg'}</span></label>`}).join('');
+ return `<label class="lay" data-k="${k}"><input type="checkbox" checked><span class="nm"><span class="sw" style="background:${L[k].c}"></span>${L[k].n}<small>${k==='bolt'?s.n+' bộ':k==='weld'?s.n+' đường · '+fmt(s.m)+' m':k.startsWith('alu')?s.n+' cột · ≈ '+fmt(s.m)+' m²':s.n+' chi tiết'+(s.m?' · '+fmt(s.m)+' m':'')}</small></span><span class="kg">${k==='bolt'||k==='weld'||k.startsWith('alu')?'':fmt(s.kg,0)+' kg'}</span></label>`}).join('');
 $('#total').textContent=fmt(tot,0)+' kg';
 document.querySelectorAll('.lay input').forEach(cb=>cb.addEventListener('change',e=>{const k=e.target.closest('.lay').dataset.k;groups[k].visible=vis[k]=e.target.checked}));
 $('#bAll').onclick=()=>{for(const k in L){groups[k].visible=vis[k]=true}document.querySelectorAll('.lay input').forEach(c=>c.checked=true)};
@@ -755,7 +774,7 @@ function hit(ev){const r=R.domElement.getBoundingClientRect();mp.set((ev.clientX
 function select(m){if(sel){sel.material=mats[sel.userData.layer]}sel=m;const card=$('#card');
  if(!m){card.classList.remove('show');return}
  m.material=selMat;const u=m.userData;
- const rows=[['Nhóm',L[u.layer].n],u.len?['Chiều dài (mô hình)',fmt(u.len*1000,0)+' mm']:null,['Khối lượng ước tính',fmt(u.kg,u.kg<10?2:1)+' kg'],u.bolt?['Bu lông',u.bolt]:null,u.where?['Vị trí',u.where]:null].filter(Boolean);
+ const rows=[['Nhóm',L[u.layer].n],u.len?['Chiều dài (mô hình)',fmt(u.len*1000,0)+' mm']:null,(u.kg||!u.layer.startsWith('alu'))?['Khối lượng ước tính',fmt(u.kg,u.kg<10?2:1)+' kg']:null,u.bolt?['Bu lông',u.bolt]:null,u.where?['Vị trí',u.where]:null].filter(Boolean);
  card.innerHTML=`<h3>${u.name}</h3><div class="spec">${u.spec}</div><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>${u.note?`<p class="note">${u.note}</p>`:''}<div class="row" style="margin-top:8px"><button id="bOnly">Chỉ xem nhóm này</button><button id="bClose">Đóng</button></div>`;
  card.classList.add('show');$('#scroll').scrollTop=0;
  $('#bClose').onclick=()=>select(null);

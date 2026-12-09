@@ -17,7 +17,7 @@
   // Đường dẫn cũ (#qaqc, #dossier, #tab-progress...) thuộc trang quản lý công trường.
   (function () {
     var h = location.hash.replace(/^#/, '');
-    var here = /^(|dashboard|tab-dashboard|tmcg|boq|tab-boq|gallery|tab-gallery|ban-ve|3d|mo-hinh)(\/.*)?$/;
+    var here = /^(|dashboard|tab-dashboard|tmcg|boq|tab-boq|gallery|tab-gallery|ban-ve|theo-doi|3d|mo-hinh)(\/.*)?$/;
     if (h && !here.test(h)) location.replace('./quan-ly.html#' + h);
   })();
 </script>
@@ -38,8 +38,10 @@
     <nav class="views" aria-label="Chọn phần tra cứu">
       <a href="#tmcg" data-view="tmcg">Tra TMCG</a>
       <a href="#ban-ve" data-view="ban-ve">Bản vẽ</a>
+      <a href="#theo-doi" data-view="theo-doi">Theo dõi thi công</a>
       <a href="#3d" data-view="3d">Mô hình 3D</a>
     </nav>
+    <a class="mgr-sm" href="./quan-ly.html" aria-label="Quản lý công trường"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>
     <div class="aside-links">
       <a href="./bao-cao-ngay.html">Báo cáo ngày</a>
       <a href="./quan-ly.html">Quản lý công trường</a>
@@ -109,6 +111,18 @@
     <p class="empty" id="sheetsEmpty" hidden>Không có bản vẽ nào khớp với từ khoá.</p>
   </section>
 
+  <!-- =================== THEO DÕI =================== -->
+  <section class="view" id="view-theo-doi" aria-labelledby="h-td" hidden>
+    <div class="sheet-head">
+      <div>
+        <h1 id="h-td">Theo dõi thi công</h1>
+        <p class="muted hide-sm">Gom bản vẽ đi điện nước chờ, camera và mạng, cột ốp Alu mới. Bấm vào trạng thái để đổi: chưa làm, đang làm, xong. Trạng thái lưu trên máy này.</p>
+      </div>
+    </div>
+    <div class="seg" role="tablist" aria-label="Nhóm theo dõi" id="tdTabs"></div>
+    <div class="td-body" id="tdBody"></div>
+  </section>
+
   <!-- =================== 3D =================== -->
   <section class="view" id="view-3d" aria-labelledby="h-3d" hidden>
     <aside class="rail rail-3d" aria-label="Hạng mục trên mô hình 3D">
@@ -172,9 +186,9 @@
 <nav class="dock" aria-label="Điều hướng nhanh">
   <a href="#tmcg" data-view="tmcg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>TMCG</span></a>
   <a href="#ban-ve" data-view="ban-ve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span>Bản vẽ</span></a>
+  <a href="#theo-doi" data-view="theo-doi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg><span>Theo dõi</span></a>
   <a href="#3d" data-view="3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5"/></svg><span>3D</span></a>
   <a href="./bao-cao-ngay.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4H7zM5 5h2M17 5h2v16H5V5M8 12h8M8 16h6"/></svg><span>Báo cáo</span></a>
-  <a href="./quan-ly.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Quản lý</span></a>
 </nav>
 
 <footer class="foot"><span data-app-version></span></footer>

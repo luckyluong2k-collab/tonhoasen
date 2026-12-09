@@ -244,7 +244,13 @@
     { id: 'persp-khung', title: 'Khung thép trong mô hình 3D', img: './assets/hoa-sen/thumbs/persp-khung-thep-lg.jpg', thumb: './assets/hoa-sen/thumbs/persp-khung-thep.jpg', meta: 'Ảnh chụp mô hình 3D' }
   ];
   const perspById = new Map(PERSP.map(p => [p.id, p]));
-  const entry = id => drById.get(id) || perspById.get(id);
+  const CAM_PDF = './assets/hoa-sen/docs/Layout%20camera%20Phu%20Ly%20-%20phuong%20an%20di%20cap%20mang.pdf';
+  const EXTRA = new Map([
+    ['x-cam-layout', { id: 'x-cam-layout', title: 'Layout camera cửa hàng, bản đã ký duyệt', group: 'Camera', img: './assets/hoa-sen/camera-layout-duyet.jpg', thumb: './assets/hoa-sen/thumbs/camera-layout-duyet.jpg', pdf: './assets/hoa-sen/docs/Ban%20duyet%20-%20Layout%20camera%20Phu%20Ly.pdf', page: 1, meta: 'Có vị trí nguồn điện chờ, cấp thoát nước chờ, camera, Wifi, Switch' }],
+    ['x-cam-cap-1', { id: 'x-cam-cap-1', title: 'Phương án đi cáp camera và mạng', group: 'Camera', img: './assets/hoa-sen/camera-di-cap-1.jpg', thumb: './assets/hoa-sen/thumbs/camera-di-cap-1.jpg', pdf: CAM_PDF, page: 1, meta: 'Tuyến ống PVC và cáp Cat6a về tủ mạng quầy lễ tân' }],
+    ['x-cam-cap-2', { id: 'x-cam-cap-2', title: 'Bảng cáp và trình tự thi công mạng', group: 'Camera', img: './assets/hoa-sen/camera-di-cap-2.jpg', thumb: './assets/hoa-sen/thumbs/camera-di-cap-2.jpg', pdf: CAM_PDF, page: 2, meta: 'Sơ đồ nguyên lý, chiều dài từng sợi, cách đi' }]
+  ]);
+  const entry = id => drById.get(id) || perspById.get(id) || EXTRA.get(id);
 
   function applyT() {
     img.style.transform = `translate(${vs.x}px, ${vs.y}px) scale(${vs.s})`;
@@ -263,7 +269,7 @@
     const id = vs.list[vs.k], e = entry(id), isDr = drById.has(id);
     $('#vTitle').textContent = isDr ? `Trang ${e.page}: ${e.title}` : e.title;
     $('#vMeta').textContent = isDr ? `${groupName(e)}, ${e.source}${e.scale ? `, tỷ lệ ${e.scale}` : ''}` : e.meta;
-    $('#vPdf').hidden = !isDr; if (isDr) $('#vPdf').href = `${e.pdf}#page=${e.page}`;
+    $('#vPdf').hidden = !e.pdf; if (e.pdf) $('#vPdf').href = `${e.pdf}#page=${e.page}`;
     img.alt = e.title;
     img.onload = fitImage; img.src = e.img;
     if (img.complete && img.naturalWidth) fitImage();
@@ -330,6 +336,88 @@
   if (mq.matches) $('#vInfoBtn').setAttribute('aria-pressed', 'false');
 
   // =====================================================================
+  // THEO DÕI THI CÔNG
+  // =====================================================================
+  const TD_KEY = 'hsh_theo_doi_v1';
+  let tdState = {};
+  try { tdState = JSON.parse(localStorage.getItem(TD_KEY) || '{}') || {}; } catch (e) { tdState = {}; }
+  const tdSave = () => { try { localStorage.setItem(TD_KEY, JSON.stringify(tdState)); } catch (e) { /* bộ nhớ đầy hoặc chế độ riêng tư */ } };
+  const aluArea = { C2: 2 * (0.8 + 0.7), C1: (() => { const r = (0.25 ** 2 + 0.18 ** 2) / 0.36; return 0.5 + 0.84 + 2 * r * Math.asin(0.25 / r); })(), C3: Math.PI * 0.5 };
+  const ALU_TYPE = { C2: 'C2, Alu đỏ EV3001, 700×800', C1: 'C1, Alu bạc EV3010, 600×500 mặt cong', C3: 'C3, Alu bạc EV3010, tròn Ø500' };
+  const aluRow = (id, where, t, h, extra = '') => ({ id, name: where, sub: `${ALU_TYPE[t]}${extra}`, val: `${nfq.format(aluArea[t] * h)} m²`, dot: t === 'C2' ? 'do' : 'bac' });
+  const TD = [
+    { id: 'dien', name: 'Điện nước chờ', states: ['Chưa làm', 'Đang đi ống', 'Đã xong'],
+      intro: 'Mặt bằng cơ điện trong TKTC và layout cửa hàng có đánh dấu nguồn điện chờ, cấp thoát nước chờ cho kệ trưng bày. Đánh dấu từng bản vẽ khi đi xong ống, dây chờ.',
+      sheets: ['design-55', 'design-53', 'x-cam-layout', 'design-59', 'design-60', 'design-61', 'design-56', 'design-52', 'design-57', 'design-58', 'design-62', 'design-64', 'design-66', 'design-67', 'design-69'] },
+    { id: 'cam', name: 'Camera và mạng', states: ['Chưa kéo', 'Đã kéo cáp', 'Đã bấm đầu, test'],
+      intro: 'Mỗi thiết bị 1 sợi Cat6a FTP riêng chạy về tủ mạng ở quầy lễ tân, trong ống PVC, không đi chung dây điện. Chiều dài đã cộng dư 5 m tại thiết bị và 2 m tại tủ.',
+      listTitle: 'Từng sợi cáp',
+      list: [['CAM 1', 'Camera dome, tường hồi trái, khu kệ gạch', 27], ['CAM 5', 'Camera dome, tường hồi trái, khu lavabo', 32], ['CAM 2', 'Camera dome, góc trên phải trục E, cạnh quầy', 20], ['CAM 3', 'Camera dome, cột mặt tiền, góc kệ bồn cầu', 32], ['CAM 6', 'Camera thân, tường trục C, nhìn gian truyền thống', 42], ['CAM 7', 'Camera thân, cột trục B, nhìn cửa cuốn', 39], ['CAM 4', 'Camera thân, cột trục A, cửa cuốn xây mới', 49], ['WIFI 01', 'Bộ phát Wifi ốp trần giữa cửa hàng', 21], ['TIVI', 'Tivi treo tường trục E, cần thêm ổ điện', 15]]
+        .map(([id, sub, m]) => ({ id, name: id, sub, val: `${m} m` })),
+      sheets: ['x-cam-layout', 'x-cam-cap-1', 'x-cam-cap-2', 'design-55'] },
+    { id: 'alu', name: 'Cột ốp Alu mới', states: ['Chưa làm', 'Xong khung xương', 'Đã ốp Alu'], model: 'alu',
+      intro: 'Vị trí và màu theo mặt bằng nâng cấp (TKTC tr.4), chi tiết ốp C1, C2 (tr.12) và C3, cột đỡ canopy (tr.13). Diện tích là ước tính theo chu vi tiết diện nhân chiều cao, chưa tính mí và hao hụt.',
+      listTitle: 'Từng cột',
+      list: [aluRow("1-E'", "Trục 1 × E'", 'C2', 4.5, ', cột thép xây mới'), aluRow('1-E', 'Trục 1 × E', 'C2', 4.5), aluRow('1-D', 'Trục 1 × D', 'C3', 4.5), aluRow('1-C', 'Trục 1 × C', 'C2', 4.5), aluRow('1-B', 'Trục 1 × B', 'C1', 4.5), aluRow('1-A', 'Trục 1 × A', 'C1', 4.5), aluRow("1-A'", "Trục 1 × A'", 'C2', 4.5, ', cột thép xây mới'),
+        aluRow("s-E'", "Cột đỡ canopy ngoài sân × E'", 'C3', 4.97), aluRow('s-C', 'Cột đỡ canopy ngoài sân × C', 'C3', 4.97), aluRow("s-A'", "Cột đỡ canopy ngoài sân × A'", 'C3', 4.97)],
+      sheets: ['design-4', 'design-12', 'design-13', 'design-7', 'design-22'] }
+  ];
+  let tdCur = TD[0];
+  const tdGet = (sec, id) => tdState[`${sec}:${id}`] || 0;
+  const stBtn = (sec, id) => { const v = tdGet(sec.id, id); return `<button type="button" class="st st-${v}" data-sec="${sec.id}" data-id="${esc(id)}" aria-label="Trạng thái: ${esc(sec.states[v])}. Bấm để đổi">${esc(sec.states[v])}</button>`; };
+  const tdProgress = sec => {
+    const keys = [...(sec.list || []).map(r => r.id), ...(sec.list ? [] : sec.sheets)];
+    const done = keys.filter(k => tdGet(sec.id, k) === 2).length, doing = keys.filter(k => tdGet(sec.id, k) === 1).length;
+    return { done, doing, total: keys.length };
+  };
+  function renderTabsTD() {
+    $('#tdTabs').innerHTML = TD.map(sec => { const p = tdProgress(sec); return `<button type="button" role="tab" data-td="${sec.id}" aria-selected="${sec === tdCur}">${esc(sec.name)}<small>${p.done}/${p.total}</small></button>`; }).join('');
+  }
+  function renderTD() {
+    const sec = tdCur, p = tdProgress(sec);
+    const cards = sec.sheets.map(id => entry(id)).filter(Boolean);
+    const cardHtml = cards.map((d, k) => `
+      <div class="td-card">
+        <button type="button" class="sheet" data-k="${k}">
+          <span class="paper"><img src="${d.thumb}" alt="" loading="lazy" decoding="async"></span>
+          <span class="cap"><span class="pg">${d.page && drById.has(d.id) ? d.page : ''}</span><span class="t">${esc(d.title)}</span>
+          <span class="m">${esc(drById.has(d.id) ? groupName(d) : d.group)}${d.scale ? `, tỷ lệ ${esc(d.scale)}` : ''}</span></span>
+        </button>
+        ${sec.list ? '' : stBtn(sec, d.id)}
+      </div>`).join('');
+    $('#tdBody').innerHTML = `
+      <div class="td-intro">
+        <p>${esc(sec.intro)}</p>
+        <div class="td-prog" aria-label="Tiến độ ${esc(sec.name)}">
+          <span class="bar"><i class="d" style="width:${(p.done / p.total * 100).toFixed(1)}%"></i><i class="g" style="width:${(p.doing / p.total * 100).toFixed(1)}%"></i></span>
+          <span><b>${p.done}</b>/${p.total} xong${p.doing ? `, ${p.doing} đang làm` : ''}</span>
+        </div>
+        ${sec.model ? `<button type="button" class="btn" id="tdTo3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5"/></svg>Xem cột ốp Alu trên mô hình 3D</button>` : ''}
+      </div>
+      <div class="td-grid${sec.list ? ' has-list' : ''}">
+        ${sec.list ? `<div class="td-list"><h2>${esc(sec.listTitle)}</h2><ul>${sec.list.map(r => `
+          <li><span class="li-main">${r.dot ? `<i class="dot ${r.dot}" aria-hidden="true"></i>` : ''}<b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span><span class="li-val">${esc(r.val)}</span>${stBtn(sec, r.id)}</li>`).join('')}</ul></div>` : ''}
+        <div class="td-sheets"><h2>Bản vẽ ${sec.list ? 'kèm theo' : 'cần theo dõi'}</h2><div class="sheets">${cardHtml}</div></div>
+      </div>`;
+    $('#tdTo3d')?.addEventListener('click', () => show3D(MG.find(g => g.id === sec.model)));
+  }
+  $('#tdTabs').addEventListener('click', e => { const b = e.target.closest('button[data-td]'); if (!b) return; tdCur = TD.find(x => x.id === b.dataset.td); renderTabsTD(); renderTD(); setHash(`theo-doi/${tdCur.id}`, true); });
+  $('#tdBody').addEventListener('click', e => {
+    const st = e.target.closest('.st');
+    if (st) {
+      const sec = TD.find(x => x.id === st.dataset.sec), key = `${sec.id}:${st.dataset.id}`;
+      const v = ((tdState[key] || 0) + 1) % sec.states.length;
+      if (v) tdState[key] = v; else delete tdState[key];
+      tdSave(); renderTabsTD(); renderTD();
+      $(`#tdBody .st[data-id="${CSS.escape(st.dataset.id)}"]`)?.focus({ preventScroll: true });
+      return;
+    }
+    const b = e.target.closest('.sheet');
+    if (b) { const ids = tdCur.sheets.filter(id => entry(id)); openViewer(ids, +b.dataset.k, { ext: true }); }
+  });
+  renderTabsTD(); renderTD();
+
+  // =====================================================================
   // 3D
   // =====================================================================
   const frame = $('#model');
@@ -379,7 +467,7 @@
       $$('[data-view]').forEach(a => { if (a.dataset.view === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
       if (lastView) scrollTo(0, 0);
       lastView = view;
-      document.title = `${{ tmcg: 'Tra TMCG', 'ban-ve': 'Bản vẽ', '3d': 'Mô hình 3D' }[view]} - Hoa Sen Home Phủ Lý`;
+      document.title = `${{ tmcg: 'Tra TMCG', 'ban-ve': 'Bản vẽ', 'theo-doi': 'Theo dõi thi công', '3d': 'Mô hình 3D' }[view]} - Hoa Sen Home Phủ Lý`;
     }
     if (view !== 'tmcg') closeDrawer(true);
     if (!silent && view === '3d' && !frame.getAttribute('src')) show3D(cur3d, { push: false });
@@ -387,7 +475,7 @@
   function route() {
     if (quiet) return;
     const [v, arg] = location.hash.replace(/^#/, '').split('/');
-    const map = { '': 'tmcg', dashboard: 'tmcg', 'tab-dashboard': 'tmcg', boq: 'tmcg', 'tab-boq': 'tmcg', tmcg: 'tmcg', gallery: 'ban-ve', 'tab-gallery': 'ban-ve', 'ban-ve': 'ban-ve', '3d': '3d', 'mo-hinh': '3d' };
+    const map = { '': 'tmcg', dashboard: 'tmcg', 'tab-dashboard': 'tmcg', boq: 'tmcg', 'tab-boq': 'tmcg', tmcg: 'tmcg', gallery: 'ban-ve', 'tab-gallery': 'ban-ve', 'ban-ve': 'ban-ve', 'theo-doi': 'theo-doi', '3d': '3d', 'mo-hinh': '3d' };
     const view = map[v] || 'tmcg';
     if (view !== 'ban-ve' || !arg) closeViewer(true);
     go(view, { silent: view === '3d' && !!arg });
@@ -398,6 +486,7 @@
       vs.landed = true;
     }
     if (view === '3d' && arg) { const g = MG.find(m => m.id === arg); if (g) show3D(g, { push: false }); }
+    if (view === 'theo-doi' && arg) { const t = TD.find(x => x.id === arg); if (t && t !== tdCur) { tdCur = t; renderTabsTD(); renderTD(); } }
   }
   addEventListener('hashchange', route);
   addEventListener('popstate', route);
