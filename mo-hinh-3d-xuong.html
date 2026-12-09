@@ -99,6 +99,8 @@ body.walk #wtip{display:block}
 }
 .hsh-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:6px 10px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:600;border:1px solid var(--line);min-height:32px}
 .hsh-back:hover{border-color:var(--acc);color:var(--acc)}
+body.nhung .hsh-back{display:none}
+@media(min-width:761px){body.nhung #side{width:320px}body.nhung #side.min{width:48px}body.nhung #side.min #scroll,body.nhung #side.min header>div{display:none}body.nhung #side.min header{padding:8px 4px;justify-content:center}body.nhung #side header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}body.nhung #tog{display:block;flex:none;width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--chip);cursor:pointer}}
 .hsh-ver{font-size:11px;color:var(--mute);margin-top:4px}
 </style>
 </head>
@@ -643,6 +645,10 @@ $('#layers').innerHTML=Object.keys(L).map(k=>{vis[k]=true;tot+=stats[k].kg;const
 $('#total').textContent=fmt(tot,0)+' kg';
 document.querySelectorAll('.lay input').forEach(cb=>cb.addEventListener('change',e=>{const k=e.target.closest('.lay').dataset.k;groups[k].visible=vis[k]=e.target.checked}));
 $('#bAll').onclick=()=>{for(const k in L){groups[k].visible=vis[k]=true}document.querySelectorAll('.lay input').forEach(c=>c.checked=true)};
+// Mở theo nhóm hạng mục: ?lop=col,i250 (từ trang tra cứu) hoặc postMessage {type:'hsh-3d-lop',lop:[...]}
+const hshShowLayers=list=>{const on=new Set(list||[]);const all=!on.size;for(const k in L){groups[k].visible=vis[k]=all||on.has(k)}document.querySelectorAll('.lay input').forEach(c=>c.checked=vis[c.closest('.lay').dataset.k])};
+{const q=new URLSearchParams(location.search);if(q.get('lop'))hshShowLayers(q.get('lop').split(',').filter(k=>k in L));if(q.get('nhung')==='1'){document.body.classList.add('nhung');setTimeout(()=>{if(!$('#side').classList.contains('min'))$('#tog').click()},0)}}
+addEventListener('message',e=>{if(e.origin!==location.origin)return;const d=e.data;if(d&&d.type==='hsh-3d-lop')hshShowLayers((d.lop||[]).filter(k=>k in L))});
 const tgl=(btn,obj)=>{btn.onclick=()=>{obj.visible=!obj.visible;btn.classList.toggle('on',obj.visible)}};tgl($('#bHouse'),house);tgl($('#bAxis'),axis);
 
 // ---- Thống kê (tính trực tiếp từ mô hình) ----

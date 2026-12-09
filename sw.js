@@ -1,4 +1,4 @@
-// Release 10.91. The page and worker share the same release source.
+// Release 10.93. The page and worker share the same release source.
 importScripts('./app-version.js');
 const CACHE_NAME = `hsh-phuly-v${self.APP_VERSION}`;
 const CORE = [
@@ -41,6 +41,10 @@ const CORE = [
   "./dossier-template-layout.js",
   "./dossier-workflow.js",
   "./index.html",
+  "./quan-ly.html",
+  "./tra-cuu.css",
+  "./tra-cuu.js",
+  "./assets/hoa-sen/tra-cuu-data.js",
   "./manifest.json",
   "./method-statement-data.js",
   "./method-statement.css",
