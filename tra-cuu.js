@@ -21,6 +21,9 @@
   const terms = q => fold(q).split(/\s+/).filter(Boolean);
   // Cả cụm từ trước ("xà gồ" không khớp "xây ... gồm"); không có kết quả mới tách từng từ
   const phrase = q => { const f = fold(q).trim().replace(/\s+/g, ' '); return f ? [f] : []; };
+  // Gõ có dấu thì so có dấu ("tôn" không ra "bê tông"); gõ không dấu thì so không dấu
+  const hasMarks = q => /[^\u0000-\u007f]/.test(q);
+  const low = s => String(s ?? '').toLowerCase().normalize('NFC').replace(/\s+/g, ' ');
   const mark = (text, ts) => {
     if (!ts.length) return esc(text);
     const chars = [...text], f = chars.map(fold1).join('');
@@ -31,13 +34,27 @@
     return out + (on ? '</mark>' : '');
   };
 
+  const markExact = (text, q, re) => {
+    const t = String(text).normalize('NFC'), l = t.toLowerCase();
+    if (l.length !== t.length) return esc(t);
+    const isL = c => /[\p{L}\p{N}]/u.test(c || '');
+    const wholeAt = k => !isL(l[k - 1]) && !isL(l[k + q.length]);
+    const anyWhole = re && re.test(l);
+    let out = '', i = 0, k;
+    while ((k = l.indexOf(q, i)) >= 0) {
+      const on = !anyWhole || wholeAt(k);
+      out += esc(t.slice(i, k)) + (on ? `<mark>${esc(t.slice(k, k + q.length))}</mark>` : esc(t.slice(k, k + q.length)));
+      i = k + q.length;
+    }
+    return out + esc(t.slice(i));
+  };
   // ---------- Chỉ mục ----------
   const secs = D.sections;
   const secById = new Map(), subById = new Map();
   secs.forEach(s => { secById.set(s.id, s); s.subs.forEach(b => subById.set(b.id, { ...b, sec: s })); });
   const items = D.items;
   const itemById = new Map(items.map(i => [i.id, i]));
-  items.forEach(i => { i._hay = fold(`${i.stt} ${i.name} ${i.code} ${i.brand} ${i.note} ${i.vnote} ${i.ctx || ''}`).replace(/\s+/g, " "); });
+  items.forEach(i => { i._raw = low(`${i.stt} ${i.name} ${i.code} ${i.brand} ${i.note} ${i.vnote} ${i.ctx || ''}`); i._hay = fold(`${i.stt} ${i.name} ${i.code} ${i.brand} ${i.note} ${i.vnote} ${i.ctx || ''}`).replace(/\s+/g, " "); });
   const drawings = D.drawings;
   const drById = new Map(drawings.map(d => [d.id, d]));
   drawings.forEach(d => { d._hay = fold(`${d.title} ${d.page} trang ${d.page} ${D.groups[d.group]} ${d.scale} ${d.note}`); });
@@ -55,7 +72,9 @@
   // =====================================================================
   const st = { scope: 'all', q: '', f: { hsh: false, '3d': false }, open: null };
   $('#tmcgTotal').textContent = `${money(D.project.total)} đ`;
-  $('#tmcgVat').textContent = `${money(D.project.total * (1 + D.project.vat))} đ`;
+  const vatFull = `${money(D.project.total * (1 + D.project.vat))} đ`, vatShort = short(D.project.total * (1 + D.project.vat));
+  const syncVat = () => { $('#tmcgVat').textContent = matchMedia('(max-width: 820px)').matches ? vatShort : vatFull; };
+  syncVat(); matchMedia('(max-width: 820px)').addEventListener('change', syncVat);
   $('#tmcgFile').href = D.project.tmcgFile;
 
   const scopeTotal = D.project.total;
@@ -75,9 +94,17 @@
   function renderTMCG() {
     let ts = phrase(st.q);
     const searching = ts.length || st.f.hsh || st.f['3d'];
-    const pass = (i, t) => !i.label && t.every(x => i._hay.includes(x)) && (!st.f.hsh || isHSH(i)) && (!st.f['3d'] || i.l3.length);
-    let rows = items.filter(i => inScope(i) && (searching ? pass(i, ts) : true));
-    if (searching && !rows.length && terms(st.q).length > 1) { ts = terms(st.q); rows = items.filter(i => inScope(i) && pass(i, ts)); }
+    const exact = hasMarks(st.q) ? low(st.q).trim() : '';
+    const pass = (i, t) => !i.label && (exact ? i._raw.includes(exact) : t.every(x => i._hay.includes(x))) && (!st.f.hsh || isHSH(i)) && (!st.f['3d'] || i.l3.length);
+    // Ưu tiên khớp nguyên từ ("tôn" không lấy "tông"); không có mới khớp một phần
+    const wordRe = q => new RegExp(`(^|[^\\p{L}\\p{N}])${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u');
+    const wre = exact ? wordRe(exact) : (ts.length ? wordRe(ts[0]) : null);
+    const passW = i => !i.label && (exact ? wre.test(i._raw) : wre.test(i._hay)) && (!st.f.hsh || isHSH(i)) && (!st.f['3d'] || i.l3.length);
+    let rows = items.filter(i => inScope(i) && (searching ? (wre ? passW(i) : pass(i, ts)) : true));
+    if (searching && wre && !rows.some(i => !i.label)) rows = items.filter(i => inScope(i) && pass(i, ts));
+    const markText = (t) => exact ? markExact(t, exact, wre) : mark(t, ts);
+    if (searching && !rows.length && exact) { const e0 = exact; rows = items.filter(i => inScope(i) && !i.label && i._hay.includes(fold(e0).trim()) && (!st.f.hsh || isHSH(i)) && (!st.f['3d'] || i.l3.length)); }
+    if (searching && !rows.length && terms(st.q).length > 1) { ts = terms(st.q); rows = items.filter(i => inScope(i) && !i.label && ts.every(x => i._hay.includes(x)) && (!st.f.hsh || isHSH(i)) && (!st.f['3d'] || i.l3.length)); }
     const real = rows.filter(i => !i.label);
     const sum = real.reduce((a, i) => a + i.amt, 0);
     let html = '', lastG = '';
@@ -93,7 +120,7 @@
       const subl = [i.code, i.brand].filter(Boolean).join(', ');
       html += `<tr class="item" data-id="${i.id}" tabindex="0" aria-selected="${st.open === i.id}">
         <td class="stt">${esc(i.stt)}</td>
-        <td class="nm">${mark(i.name, ts)}${i.l3.length ? '<span class="tag3d" title="Có trên mô hình 3D">3D</span>' : ''}${subl ? `<span class="sub-line">${mark(subl, ts)}</span>` : ''}</td>
+        <td class="nm">${markText(i.name)}${i.l3.length ? '<span class="tag3d" title="Có trên mô hình 3D">3D</span>' : ''}${subl ? `<span class="sub-line">${markText(subl)}</span>` : ''}</td>
         <td class="u">${esc(i.unit)}</td>
         <td class="q num">${nfq.format(i.qty)}<span class="mobile-unit"> ${esc(i.unit)}</span></td>
         <td class="num">${money(i.pt)}</td>
@@ -116,6 +143,8 @@
   $('#secSelect').addEventListener('change', e => { st.scope = e.target.value; renderTMCG(); });
   let qTimer;
   $('#q').addEventListener('input', e => { clearTimeout(qTimer); qTimer = setTimeout(() => { st.q = e.target.value; renderTMCG(); }, 90); });
+  $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+  $('#qd').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
   $$('.filters .chip').forEach(c => c.addEventListener('click', () => {
     const on = c.getAttribute('aria-pressed') !== 'true'; c.setAttribute('aria-pressed', String(on)); st.f[c.dataset.f] = on; renderTMCG();
   }));
@@ -147,20 +176,32 @@
       ${i.l3.length ? `<button type="button" class="btn" id="dTo3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5"/></svg>Xem phần này trên mô hình 3D</button>` : ''}
       ${drs.length ? `<p class="block-title">Bản vẽ liên quan <small>${drs.length} trang</small></p><div class="thumbs">${drs.map(thumbBtn).join('')}</div>
       <p class="hint">Bản vẽ được gợi ý theo nội dung công việc. Đối chiếu lại trên bản vẽ trước khi đo bóc.</p>` : ''}`;
-    drawer.hidden = false;
+    const wasOpen = !drawer.hidden;
+    drawer.hidden = false; $('#scrim').hidden = false;
+    $('#dBody').scrollTop = 0;
+    if (mq.matches) document.body.style.overflow = 'hidden';
     $('#dTo3d')?.addEventListener('click', () => { closeDrawer(); show3D({ id: `tmcg-${i.id}`, name: i.name, layers: i.l3, items: [i.id], dr: i.dr }); });
-    if (push) setHash(`tmcg/${id}`);
-    $('#dClose').focus({ preventScroll: true });
+    if (push) { setHash(`tmcg/${id}`, wasOpen); if (!wasOpen) st.pushed = true; }
+    if (!mq.matches) $('#dClose').focus({ preventScroll: true });
   }
-  function closeDrawer() {
+  function closeDrawer(fromRoute = false) {
     if (drawer.hidden) return;
-    drawer.hidden = true;
+    drawer.hidden = true; $('#scrim').hidden = true;
+    if (viewer.hidden) document.body.style.overflow = '';
     const prev = st.open; st.open = null;
     $$('#boqBody tr.item[aria-selected="true"]').forEach(r => r.setAttribute('aria-selected', 'false'));
-    if (location.hash.startsWith('#tmcg/')) setHash('tmcg');
+    if (!fromRoute && location.hash.startsWith('#tmcg/')) { if (st.pushed) { quiet = true; history.back(); setTimeout(() => { quiet = false; }, 50); } else setHash('tmcg', true); }
+    st.pushed = false;
     $(`#boqBody tr.item[data-id="${prev}"]`)?.focus({ preventScroll: true });
   }
-  $('#dClose').addEventListener('click', closeDrawer);
+  $('#dClose').addEventListener('click', () => closeDrawer());
+  $('#scrim').addEventListener('click', () => closeDrawer());
+  // Vuốt xuống ở đầu ngăn kéo để đóng (điện thoại)
+  { let y0 = null; const head = $('.drawer-head');
+    head.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
+    head.addEventListener('touchmove', e => { if (y0 === null) return; const dy = e.touches[0].clientY - y0; if (dy > 0) drawer.style.transform = `translateY(${dy}px)`; }, { passive: true });
+    head.addEventListener('touchend', e => { const dy = (e.changedTouches[0].clientY - (y0 ?? 0)); drawer.style.transform = ''; y0 = null; if (dy > 90) closeDrawer(); });
+  }
   drawer.addEventListener('click', e => { const t = e.target.closest('.thumb'); if (t) openViewer([t.dataset.dr], 0, { list: [...$$('.thumb', drawer)].map(x => x.dataset.dr) }); });
 
   // ---------- Điều khoản ----------
@@ -184,7 +225,7 @@
       <button type="button" class="sheet" data-k="${k}">
         <span class="paper"><img src="${d.thumb}" alt="" loading="lazy" decoding="async"></span>
         <span class="cap"><span class="pg">${d.page}</span><span class="t">${mark(d.title, ts)}</span>
-        <span class="m">${esc(groupName(d))}${d.scale ? `, tỷ lệ ${esc(d.scale)}` : ''}</span></span>
+        <span class="m"><span class="hide-sm">${esc(groupName(d))}${d.scale ? ', ' : ''}</span>${d.scale ? `tỷ lệ ${esc(d.scale)}` : ''}</span></span>
       </button>`).join('');
     $('#sheetsEmpty').hidden = shownDrawings.length > 0;
     $$('#drGroups button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.g === ds.g)));
@@ -233,25 +274,29 @@
       : `<h3>Công việc TMCG liên quan</h3><p>Trang này chưa gắn với dòng TMCG nào (bìa, danh mục hoặc ghi chú chung).</p>`) : '';
     viewer.classList.toggle('with-info', isDr && $('#vInfoBtn').getAttribute('aria-pressed') === 'true');
     $('#vInfoBtn').hidden = !isDr;
-    if (isDr && !vs.ext) setHash(`ban-ve/${id}`, true);
+    if (isDr && !vs.ext) { setHash(`ban-ve/${id}`, vs.pushed); vs.pushed = true; }
   }
   function openViewer(list, k, opt = {}) {
     vs.list = opt.list || list; vs.k = opt.list ? Math.max(0, opt.list.indexOf(list[k])) : k; vs.ext = opt.ext || null;
+    vs.pushed = !!opt.fromRoute;
     vs.returnFocus = document.activeElement;
     viewer.hidden = false; document.body.style.overflow = 'hidden';
-    showViewer(); $('#vClose').focus();
+    showViewer(); if (!mq.matches) $('#vClose').focus();
   }
-  function closeViewer() {
+  function closeViewer(fromRoute = false) {
     if (viewer.hidden) return;
-    viewer.hidden = true; document.body.style.overflow = '';
+    viewer.hidden = true; document.body.style.overflow = drawer.hidden || !mq.matches ? '' : 'hidden';
     img.removeAttribute('src');
-    if (location.hash.startsWith('#ban-ve/')) setHash('ban-ve', true);
+    if (!fromRoute && location.hash.startsWith('#ban-ve/')) {
+      if (vs.pushed && !vs.landed) { quiet = true; history.back(); setTimeout(() => { quiet = false; }, 50); } else setHash(lastView === 'ban-ve' ? 'ban-ve' : lastView, true);
+    }
+    vs.pushed = false; vs.landed = false;
     vs.returnFocus?.focus?.({ preventScroll: true });
   }
   const step = d => { const k = vs.k + d; if (k < 0 || k >= vs.list.length) return; vs.k = k; showViewer(); };
   $('#vPrev').addEventListener('click', () => step(-1));
   $('#vNext').addEventListener('click', () => step(1));
-  $('#vClose').addEventListener('click', closeViewer);
+  $('#vClose').addEventListener('click', () => closeViewer());
   $('#vInfoBtn').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); viewer.classList.toggle('with-info', on); requestAnimationFrame(fitImage); });
   $$('[data-z]', viewer).forEach(b => b.addEventListener('click', () => {
     const z = +b.dataset.z, r = vp.getBoundingClientRect();
@@ -271,6 +316,12 @@
       zoomAt(d / pinch.d, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); pinch.d = d; return;
     }
     vs.x += e.clientX - p.x; vs.y += e.clientY - p.y; ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); applyT();
+  });
+  let lastTap = 0;
+  vp.addEventListener('pointerup', e => {
+    if (e.pointerType !== 'touch') return;
+    const now = Date.now();
+    if (now - lastTap < 300) { const r = vp.getBoundingClientRect(); if (vs.s > vs.fit * 1.5) fitImage(); else zoomAt(2.5, e.clientX - r.left, e.clientY - r.top); lastTap = 0; } else lastTap = now;
   });
   const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) vp.classList.remove('dragging'); };
   vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
@@ -330,7 +381,7 @@
       lastView = view;
       document.title = `${{ tmcg: 'Tra TMCG', 'ban-ve': 'Bản vẽ', '3d': 'Mô hình 3D' }[view]} - Hoa Sen Home Phủ Lý`;
     }
-    if (view !== 'tmcg') closeDrawer();
+    if (view !== 'tmcg') closeDrawer(true);
     if (!silent && view === '3d' && !frame.getAttribute('src')) show3D(cur3d, { push: false });
   }
   function route() {
@@ -338,12 +389,13 @@
     const [v, arg] = location.hash.replace(/^#/, '').split('/');
     const map = { '': 'tmcg', dashboard: 'tmcg', 'tab-dashboard': 'tmcg', boq: 'tmcg', 'tab-boq': 'tmcg', tmcg: 'tmcg', gallery: 'ban-ve', 'tab-gallery': 'ban-ve', 'ban-ve': 'ban-ve', '3d': '3d', 'mo-hinh': '3d' };
     const view = map[v] || 'tmcg';
-    if (view !== 'ban-ve' || !arg) closeViewer();
+    if (view !== 'ban-ve' || !arg) closeViewer(true);
     go(view, { silent: view === '3d' && !!arg });
-    if (view === 'tmcg') { if (arg && itemById.has(+arg)) openItem(+arg, { push: false }); else closeDrawer(); }
+    if (view === 'tmcg') { if (arg && itemById.has(+arg)) openItem(+arg, { push: false }); else closeDrawer(true); }
     if (view === 'ban-ve' && arg && drById.has(arg) && (viewer.hidden || vs.list[vs.k] !== arg)) {
       const k = shownDrawings.findIndex(d => d.id === arg);
-      if (k >= 0) openViewer(shownDrawings.map(d => d.id), k); else openViewer([arg], 0);
+      if (k >= 0) openViewer(shownDrawings.map(d => d.id), k, { fromRoute: true }); else openViewer([arg], 0, { fromRoute: true });
+      vs.landed = true;
     }
     if (view === '3d' && arg) { const g = MG.find(m => m.id === arg); if (g) show3D(g, { push: false }); }
   }

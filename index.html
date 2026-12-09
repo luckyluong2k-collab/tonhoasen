@@ -54,7 +54,7 @@
     <aside class="rail" aria-label="Hạng mục TMCG">
       <div class="rail-head">
         <h1 id="h-tmcg">Tra TMCG</h1>
-        <p class="rail-total"><span id="tmcgTotal"></span><small>chưa VAT 8%, <span id="tmcgVat"></span> sau VAT</small></p>
+        <p class="rail-total"><span id="tmcgTotal"></span><small>chưa VAT<span class="hide-sm"> 8%</span>, <span id="tmcgVat"></span> sau VAT</small></p>
       </div>
       <label class="rail-select">
         <span>Hạng mục</span>
@@ -72,7 +72,7 @@
         <label class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
           <span class="sr">Tìm công việc trong TMCG</span>
-          <input id="q" type="search" autocomplete="off" placeholder="Tìm công việc, vật tư, mã hiệu… (vd: xà gồ, alu, M250)">
+          <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Tìm công việc, vật tư, mã hiệu… (vd: xà gồ, alu, M250)">
         </label>
         <div class="filters" role="group" aria-label="Lọc thêm">
           <button type="button" class="chip" aria-pressed="false" data-f="hsh">Mua hàng Hoa Sen</button>
@@ -96,12 +96,12 @@
     <div class="sheet-head">
       <div>
         <h1 id="h-banve">Bản vẽ</h1>
-        <p class="muted">TKTC 23/05/2026 (70 trang) và kết cấu móng phát sinh 08/09/2026 (6 trang). Bấm vào bản vẽ để phóng to.</p>
+        <p class="muted hide-sm">TKTC 23/05/2026 (70 trang) và kết cấu móng phát sinh 08/09/2026 (6 trang). Bấm vào bản vẽ để phóng to.</p>
       </div>
       <label class="search search-sm">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
         <span class="sr">Tìm bản vẽ</span>
-        <input id="qd" type="search" autocomplete="off" placeholder="Tìm tên bản vẽ hoặc số trang">
+        <input id="qd" type="search" autocomplete="off" enterkeyhint="search" placeholder="Tìm tên bản vẽ hoặc số trang">
       </label>
     </div>
     <div class="seg" role="tablist" aria-label="Nhóm bản vẽ" id="drGroups"></div>
@@ -114,7 +114,7 @@
     <aside class="rail rail-3d" aria-label="Hạng mục trên mô hình 3D">
       <div class="rail-head">
         <h1 id="h-3d">Mô hình 3D</h1>
-        <p class="muted">Kết cấu thép dựng từ HS.Dw và TKTC. Chọn hạng mục để chỉ hiện phần đó.</p>
+        <p class="muted hide-sm">Kết cấu thép dựng từ HS.Dw và TKTC. Chọn hạng mục để chỉ hiện phần đó.</p>
       </div>
       <ol class="model-list" id="modelList"></ol>
       <div class="model-detail" id="modelDetail"></div>
@@ -131,8 +131,10 @@
 </main>
 
 <!-- Chi tiết dòng TMCG -->
+<div class="scrim" id="scrim" hidden></div>
 <div class="drawer" id="drawer" role="dialog" aria-modal="false" aria-labelledby="dTitle" hidden>
   <div class="drawer-head">
+    <span class="grab" aria-hidden="true"></span>
     <p class="drawer-sec" id="dSec"></p>
     <button type="button" class="icon-btn" id="dClose" aria-label="Đóng chi tiết"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
