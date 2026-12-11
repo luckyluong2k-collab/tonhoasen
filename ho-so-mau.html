@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hồ sơ thanh toán mẫu</title>
+<meta name="claude:search" content="Trang tham khảo bộ hồ sơ thanh toán đợt 1 của một công trình cải tạo cửa hàng, chia theo đầu mục: tờ trình, giấy đề nghị thanh toán, hóa đơn, biên bản ghi nhận kiểm soát nội bộ, bảng xác nhận khối lượng, nghiệm thu công việc và nghiệm thu vật liệu. Có sơ đồ luồng hồ sơ, bảng giá trị theo hạng mục, danh mục biên bản và checklist áp dụng cho công trình mới. Giống một sổ tay hồ sơ quyết toán xây dựng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#111c44;--bg3:#18255a;--ink:#eef1fb;--mut:#aab3d6;--line:#2a3876;--y:#f7e463;--t:#4fc1c6;--b:#3b4fd8;--r:#e8452c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:19px;font-weight:500;color:var(--y);margin-top:1.4em}
+p{margin:0 0 1em;max-width:70ch}
+a{color:var(--t)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2)}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+code{font-size:14px;background:var(--bg3);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+nav.scroll{position:sticky;top:0;z-index:5;background:rgba(11,20,51,.96);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:14px;font-weight:500;white-space:nowrap}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--bg3);outline:2px solid var(--y);outline-offset:-2px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:18px;color:var(--mut)}
+.big{font-family:"Red Hat Display";font-weight:800;font-size:clamp(30px,4.4vw,46px);color:var(--y);line-height:1}
+.figs{display:flex;flex-wrap:wrap;gap:20px 36px;margin-top:24px}
+.figs div{min-width:140px}
+.figs b{display:block;font-family:"Red Hat Display";font-size:22px}
+.figs span{font-size:14px;color:var(--mut)}
+/* flow */
+.flow{display:grid;gap:10px;counter-reset:s}
+.st{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--bg3);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink);position:relative}
+.st:hover,.st:focus-visible{outline:2px solid var(--y)}
+.st i{font-style:normal;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:"Red Hat Display";font-weight:800;font-size:20px;color:#0b1433}
+.st strong{display:block;font-size:17px}
+.st small{color:var(--mut);font-size:14px}
+.st em{font-style:normal;font-family:"Red Hat Display";font-weight:800;font-size:22px;text-align:right}
+.st em small{display:block;font-weight:400;font-family:"Red Hat Text";font-size:13px}
+.ar{height:14px;margin-left:42px;border-left:3px dotted var(--line)}
+/* grid of cards */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--bg3);border-radius:10px;padding:18px 20px}
+.card h3{margin-top:0}
+ol,ul{padding-left:1.3em;margin:0 0 1em}
+li{margin:.25em 0}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:20px;background:var(--bg);border:1px solid var(--line);color:var(--mut);margin:2px 4px 2px 0}
+.tag.y{border-color:var(--y);color:var(--y)}
+.tag.t{border-color:var(--t);color:var(--t)}
+.tag.r{border-color:var(--r);color:#ff8a76}
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:500;font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* bars */
+.bars{display:grid;gap:14px}
+.bar h4{margin:0 0 4px;font-size:15px;font-weight:500;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar h4 span{color:var(--mut);font-weight:400;font-size:14px}
+.trk{position:relative;height:26px;background:var(--bg);border-radius:4px;overflow:hidden}
+.trk div{position:absolute;left:0;top:0;bottom:0}
+.trk .h{background:var(--line)}
+.trk .th{background:var(--b);top:5px;bottom:5px}
+.trk .k{background:var(--y);top:9px;bottom:9px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:14px}
+.key i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;vertical-align:middle}
+/* formula */
+.formula{background:var(--bg);border:1px solid var(--y);border-radius:10px;padding:16px 18px;font-family:"Red Hat Display";font-size:clamp(16px,2.2vw,20px)}
+.formula b{color:var(--y)}
+/* search */
+.srch{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 14px}
+input[type=search]{font:16px "Red Hat Text";padding:10px 14px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,380px)}
+input[type=search]:focus-visible{outline:2px solid var(--y)}
+.chk li{list-style:none;position:relative;padding-left:30px}
+.chk li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border:2px solid var(--t);border-radius:3px}
+.tree{font-size:15px;line-height:1.7;background:var(--bg);border-radius:10px;padding:16px 18px}
+.tree div{padding-left:1.4em;position:relative}
+.tree div::before{content:"";position:absolute;left:.5em;top:0;bottom:.85em;border-left:1px solid var(--line)}
+.tree span{display:block}
+.tree .f{color:var(--mut)}
+.tree .d{color:var(--y);font-weight:500}
+footer{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.st{grid-template-columns:44px minmax(0,1fr)}.st i{width:44px;height:44px;font-size:17px}.st em{grid-column:2;text-align:left}.ar{margin-left:20px}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+ <div class="in hero">
+  <div>
+   <h1>Hồ sơ thanh toán mẫu – đợt 1</h1>
+   <p class="lead">Bộ hồ sơ thực tế của gói thầu cải tạo, nâng cấp nhà xưởng Hoa Sen Home Vĩnh Thuận (An Giang), tách thành từng đầu mục để làm khuôn cho các công trình sau như Phủ Lý.</p>
+   <p class="mut small">Hợp đồng 03/2025/HĐXD/VINHTHUAN/HSG-DD ký 08/09/2025 + Phụ lục 01 ký 24/08/2026 · Chủ đầu tư: CTCP Tập đoàn Hoa Sen · Nhà thầu: CTCP DDECOR</p>
+   <div class="big">906.545.495 đ</div>
+   <div class="mut small">đề nghị thanh toán kỳ này, đã được trình ký ngày 26/08/2026</div>
+   <div class="figs">
+    <div><b>2.816.482.658</b><span>giá trị hợp đồng (gồm VAT)</span></div>
+    <div><b>2.144.903.521</b><span>nhà thầu khai thực hiện</span></div>
+    <div><b>1.563.550.463</b><span>KSNB ghi nhận = số trên hóa đơn</span></div>
+    <div><b>844.944.797</b><span>đã tạm ứng</span></div>
+   </div>
+  </div>
+  <div class="flow" aria-label="Luồng hồ sơ từ hiện trường đến thanh toán">
+   <a class="st" href="#ntvl"><i style="background:var(--t)">1</i><span><strong>Nghiệm thu vật liệu đầu vào</strong><small>Phiếu YC + BB NTVL + bảng KL nhập về + hóa đơn/CO/CQ</small></span><em>38<small>phiếu</small></em></a>
+   <div class="ar"></div>
+   <a class="st" href="#ntcv"><i style="background:var(--t)">2</i><span><strong>Nghiệm thu công việc xây dựng</strong><small>Cặp Phiếu yêu cầu + Biên bản NTCV cho từng công tác</small></span><em>161<small>trang</small></em></a>
+   <div class="ar"></div>
+   <a class="st" href="#bxnkl"><i style="background:var(--y)">3</i><span><strong>Bảng xác nhận khối lượng &amp; giá trị</strong><small>Tổng hợp, diễn giải, thống kê thép, soát xét hồ sơ</small></span><em>65<small>trang</small></em></a>
+   <div class="ar"></div>
+   <a class="st" href="#ksnb"><i style="background:var(--y)">4</i><span><strong>Biên bản ghi nhận của KSNB</strong><small>Kiểm soát nội bộ chốt giá trị được ghi nhận</small></span><em>11<small>trang</small></em></a>
+   <div class="ar"></div>
+   <a class="st" href="#trinh"><i style="background:var(--r)">5</i><span><strong>Hóa đơn + Tờ trình + Đề nghị thanh toán</strong><small>Trình Ban TGĐ duyệt chi</small></span><em>4<small>trang đầu</small></em></a>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Đầu mục">
+ <a href="#thumuc">Thư mục</a><a href="#trinh">Tờ trình &amp; ĐNTT</a><a href="#hoadon">Hóa đơn</a><a href="#ksnb">BB ghi nhận KSNB</a><a href="#bxnkl">Bảng XNKL &amp; giá trị</a><a href="#ntcv">Nghiệm thu công việc</a><a href="#ntvl">Nghiệm thu vật liệu</a><a href="#khac">Thí nghiệm &amp; hoàn công</a><a href="#apdung">Checklist áp dụng</a>
+</nav>
+
+<section class="band" id="thumuc">
+ <div class="in">
+  <h2>Thư mục gồm 3 khối: bộ trình ký, bộ khối lượng, và file gốc để sửa</h2>
+  <p>Thư mục <code>Mẫu</code> (khoảng 213 MB, chủ yếu là PDF scan). Bản <code>BANG XGKL - HO SO NTCVXD.zip</code> chỉ là bản nén lại của 2 file PDF lớn trong cùng thư mục, không có gì mới.</p>
+  <div class="g2">
+   <div class="tree">
+    <span class="d">Mẫu/</span>
+    <div>
+     <span class="f">HSTT Đ1 SCAN.pdf — 15 trang: bộ trình ký đã ký đủ</span>
+     <span class="f">C26TDD-00000044…HĐTT.pdf — hóa đơn GTGT đợt 1</span>
+     <span class="f">TTr THANH TOÁN TT D1 HSG-DD.xlsx — file gốc tờ trình + ĐNTT</span>
+     <span class="f">TTr THANH TOÁN BLTU HSG.xlsx — bản nháp trước (17/08)</span>
+     <span class="d">BBGN THANH TOAN DOT 1/</span>
+     <div>
+      <span class="f">BBGN THANH TOÁN ĐỢT 1 HOME VINH THUAN.DOC — BB ghi nhận KSNB (Word)</span>
+      <span class="f">GTHT_…_KSDA GHI NHAN.xlsx — bảng giá trị có cột KSDA</span>
+      <span class="f">DNTT.pdf · TTTT.pdf — bản in ĐNTT, tờ trình</span>
+     </div>
+     <span class="d">BV - KHỐI LƯỢNG TT HS VĨNH THUẬN 1/</span>
+     <div>
+      <span class="f">BXNKL TT D1 VINH THUAN DD….pdf — 65 trang bảng XNKL</span>
+      <span class="f">NTCV_HSH VĨNH THUẬN.pdf — 161 trang hồ sơ chất lượng</span>
+      <span class="f">GTHT_HOA SEN VĨNH THUẬN_20.06.26.xlsx — file gốc khối lượng</span>
+      <span class="f">BVHC 20.06.26.dwg — bản vẽ hoàn công</span>
+      <span class="f">BANG XGKL - HO SO NTCVXD.zip — bản nén 2 PDF trên</span>
+      <span class="d">BB NTVLDV/</span>
+      <div>
+       <span class="f">NTVLDV-PHIẾU SỐ 01…38.pdf — 38 bộ nghiệm thu vật liệu</span>
+       <span class="f">KẾT QUẢ THÍ NGHIỆM BÊ TÔNG + BULONG.pdf — 11 trang</span>
+       <span class="f">KQTN_CAT TU NHIEN.pdf — 2 trang</span>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div>
+    <h3 style="margin-top:0">Thứ tự đóng tập khi nộp</h3>
+    <ol>
+     <li><b>Tờ trình thanh toán</b> (Phòng ĐTXDCB → Ban TGĐ)</li>
+     <li><b>Giấy đề nghị thanh toán</b> mẫu 05-TT của chủ đầu tư</li>
+     <li><b>Giấy đề nghị thanh toán của nhà thầu</b> (có dấu công ty)</li>
+     <li><b>Biên bản ghi nhận theo giá trị hợp đồng</b> của KSNB (11 trang)</li>
+     <li><b>Hóa đơn GTGT</b> đúng số KSNB ghi nhận</li>
+     <li>Kèm theo: <b>Bảng xác nhận khối lượng và giá trị hoàn thành</b> (bìa xanh)</li>
+     <li>Kèm theo: <b>Hồ sơ chất lượng</b> — nghiệm thu công việc, nghiệm thu vật liệu, kết quả thí nghiệm</li>
+     <li>Bản vẽ hoàn công</li>
+    </ol>
+    <p class="mut small">Mục 1–4 đúng thứ tự trang trong <code>HSTT Đ1 SCAN.pdf</code>.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="trinh">
+ <div class="in">
+  <h2>Tờ trình và đề nghị thanh toán: số tiền chốt bằng một công thức</h2>
+  <div class="formula">Đề nghị TT kỳ này = <b>(3) Giá trị theo BB ghi nhận × 85%</b> − <b>(2) Đã tạm ứng × 50%</b><br>
+  <span class="small mut">= 1.563.550.463 × 85% − 844.944.797 × 50% = 1.329.017.894 − 422.472.399 = <b style="color:var(--ink)">906.545.495 đ</b></span></div>
+  <p class="small mut" style="margin-top:10px">Tỷ lệ 85% và mức thu hồi tạm ứng 50% là điều kiện riêng của hợp đồng này — đọc lại điều khoản thanh toán trong hợp đồng của công trình mới trước khi dùng.</p>
+  <div class="g2" style="margin-top:20px">
+   <div class="card">
+    <h3>Tờ trình thanh toán</h3>
+    <p class="small">Số …/TTr/ĐTXDCBHSH/2026 · Kính trình Ban Tổng Giám đốc</p>
+    <ol class="small">
+     <li>Căn cứ hợp đồng + phụ lục; căn cứ hồ sơ thanh toán đã được các bên xác nhận</li>
+     <li>Giá trị hợp đồng (gồm VAT) — (1)</li>
+     <li>Tổng giá trị đã tạm ứng — (2)</li>
+     <li>Giá trị thanh toán đợt này: giá trị thực hiện kỳ này; giá trị theo BB ghi nhận (3); đề nghị thanh toán; bằng chữ</li>
+     <li>Hình thức thanh toán: chuyển khoản theo tài khoản trên ĐNTT; đề nghị Phòng TC-KT kiểm tra giá trị và hóa đơn trước khi chi</li>
+    </ol>
+    <p class="small"><b>Ký:</b> Phòng ĐTXDCB Hoa Sen Home → Giám đốc khối KSNB → Phó TGĐ phụ trách ĐTXD → Phó TGĐ trực → Tổng Giám đốc</p>
+    <p class="small mut">Bản nháp ngày 17/08 có thêm một đoạn giải trình vì sao đề xuất thanh toán 85% giá trị ghi nhận (thiết kế điều chỉnh, phát sinh chưa ký phụ lục). Bản trình chính thức ngày 26/08 đã bỏ đoạn này sau khi ký Phụ lục 01.</p>
+   </div>
+   <div class="card">
+    <h3>Giấy đề nghị thanh toán (2 tờ)</h3>
+    <p class="small"><b>Của chủ đầu tư</b> — Mẫu 05-TT (Thông tư 99/2025/TT-BTC): người đề nghị, bộ phận, nội dung, số tiền + bằng chữ, hình thức chuyển khoản, thông tin tài khoản nhà thầu, "Kèm theo: Tờ trình thanh toán". Ký: Ban TGĐ, Kế toán trưởng, BP Kiểm soát, Phụ trách khối, Trưởng đơn vị, Người đề nghị.</p>
+    <p class="small"><b>Của nhà thầu</b> — công văn có logo, dấu: lý do đề nghị, giá trị HĐ, giá trị theo BB ghi nhận, đã thanh toán (tạm ứng), số tiền đề nghị, thông tin đơn vị thụ hưởng.</p>
+    <h3>File Excel gốc <code>TTr THANH TOÁN TT D1 HSG-DD.xlsx</code></h3>
+    <table class="small"><tbody>
+     <tr><td><code>TỜ TRÌNH</code></td><td>Tờ trình; ô thông tin ở cuối sheet (CĐT, nhà thầu, số HĐ, gói thầu) điền một lần</td></tr>
+     <tr><td><code>ĐNTT A S</code></td><td>Đề nghị thanh toán – mẫu theo TT 99/2025</td></tr>
+     <tr><td><code>ĐNTT A V</code></td><td>Mẫu cũ theo TT 200/2014 (còn dữ liệu công trình khác, phải sửa nếu dùng)</td></tr>
+     <tr><td><code>Tiền bằng chữ</code></td><td>Bảng tự đọc số thành chữ</td></tr>
+    </tbody></table>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="hoadon">
+ <div class="in">
+  <h2>Hóa đơn GTGT xuất đúng bằng giá trị KSNB ghi nhận, không phải số đề nghị</h2>
+  <div class="g2">
+   <div>
+    <table class="small"><tbody>
+     <tr><th>Ký hiệu / số</th><td>1C26TDD / 00000044 — ngày 07/09/2026</td></tr>
+     <tr><th>Người bán</th><td>CTCP DDECOR</td></tr>
+     <tr><th>Người mua</th><td>CTCP Tập đoàn Hoa Sen</td></tr>
+     <tr><th>Nội dung</th><td>Thực hiện thi công gói thầu "Thi công nâng cấp nhà xưởng Hoa Sen tại Vĩnh Thuận – An Giang" theo HĐ số 03/2025/HĐXD/VINHTHUAN/HSG-DD</td></tr>
+     <tr><th>Tiền hàng</th><td class="n">1.447.731.910</td></tr>
+     <tr><th>VAT 8%</th><td class="n">115.818.553</td></tr>
+     <tr><th>Tổng cộng</th><td class="n"><b style="color:var(--y)">1.563.550.463</b></td></tr>
+    </tbody></table>
+   </div>
+   <div>
+    <ul class="chk small">
+     <li>Tổng tiền hóa đơn = dòng "Tổng cộng sau thuế" cột KSDA trong BB ghi nhận</li>
+     <li>Nội dung ghi đúng tên gói thầu và số hợp đồng</li>
+     <li>Thuế suất theo hợp đồng (ở đây 8%)</li>
+     <li>Hóa đơn điện tử: kèm mã tra cứu; ngày hóa đơn sau ngày KSNB ký ghi nhận</li>
+     <li>Tiền nhận về kỳ này (906 tr) nhỏ hơn tiền hóa đơn — phần chênh là giữ lại 15% và thu hồi tạm ứng</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="ksnb">
+ <div class="in">
+  <h2>Biên bản ghi nhận của KSNB: chỉ 1,56 tỷ trên 2,14 tỷ nhà thầu khai được ghi nhận</h2>
+  <p>Mã biểu <code>BBGN-HSG-KTNB</code>, lần ban hành 01, 11 trang khổ ngang. Đây là tài liệu quyết định số tiền. KSNB đối chiếu từng dòng hợp đồng với khối lượng nhà thầu khai và hồ sơ nghiệm thu đi kèm.</p>
+  <div class="key"><span><i style="background:var(--line)"></i>Hợp đồng</span><span><i style="background:var(--b)"></i>Nhà thầu khai thực hiện</span><span><i style="background:var(--y)"></i>KSNB ghi nhận</span></div>
+  <div class="bars" id="bars"></div>
+  <p class="small mut" style="margin-top:14px">Giá trị chưa VAT, đơn vị triệu đồng, cộng từ sheet <code>TH GT</code>. Hoàn thiện phòng bán hàng, điện, điều hòa, PCCC chưa thực hiện đợt này nên = 0.</p>
+  <div class="g2" style="margin-top:20px">
+   <div class="card">
+    <h3>Cấu trúc biên bản</h3>
+    <ol class="small">
+     <li><b>Kiểm tra khối lượng thanh toán</b> — bảng chi tiết từng hạng mục. Cột: STT · Nội dung · ĐVT · Khối lượng (HĐ / Thanh toán / KSDA) · Đơn giá HĐ · Thành tiền (HĐ / Thanh toán / KSDA) · Chênh lệch (KSDA trừ HĐ / KSDA trừ thanh toán) · Ghi chú</li>
+     <li><b>Kiểm tra biên bản, hồ sơ</b>: tờ trình phê duyệt đơn giá HĐ, hợp đồng, tờ trình chủ trương; biên bản nghiệm thu từng hạng mục; bảng diễn giải khối lượng; bảng giá trị thanh toán</li>
+     <li><b>Hồ sơ còn thiếu</b>: ghi "không" nếu đủ</li>
+     <li><b>Kiến nghị</b></li>
+    </ol>
+    <p class="small"><b>Ký 5 bên:</b> Giám đốc khối KSNB · Giám đốc dự án Hoa Sen Home · Tổ KT KL XDCB Hoa Sen Home · Phòng KSNB · Nhà thầu (ký, đóng dấu)</p>
+   </div>
+   <div class="card">
+    <h3>KSNB ghi nhận theo nguyên tắc nào</h3>
+    <ul class="small">
+     <li><b>Làm nhiều hơn hợp đồng → chỉ ghi nhận bằng khối lượng HĐ.</b> Ví dụ xây tường 200: khai 237 m², ghi nhận 120 m²; máng xối inox: khai 134,4 md, ghi nhận 102,2 md.</li>
+     <li><b>Làm ít hơn hợp đồng → ghi nhận theo thực tế.</b> Ví dụ tôn mái: HĐ 536,55 m², ghi nhận 529,34 m².</li>
+     <li><b>Không có hồ sơ chứng minh → 0.</b> Ví dụ ép cọc nhà xưởng khai 336 md nhưng KSDA = 0; xí bệt, gương, vòi sen, phễu thu khai đủ nhưng KSDA = 0.</li>
+     <li><b>Kết cấu thép</b>: khai 4.635,8 kg, chỉ ghi nhận 3.780,9 kg — thấp hơn cả HĐ lẫn số khai.</li>
+     <li>Phần vượt HĐ chỉ được trả khi có <b>phụ lục bổ sung</b> / biên bản hiện trường phát sinh được duyệt.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="bxnkl">
+ <div class="in">
+  <h2>Bảng xác nhận khối lượng và giá trị hoàn thành: một file Excel, 8 sheet</h2>
+  <p>Bản in 65 trang, đóng bìa xanh, có dấu giáp lai của nhà thầu. File gốc: <code>GTHT_HOA SEN VĨNH THUẬN_20.06.26.xlsx</code>. Bản có thêm cột KSDA nằm trong thư mục <code>BBGN THANH TOAN DOT 1</code>.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Sheet</th><th>Tên bảng in</th><th>Các cột chính</th><th>Dùng để</th></tr></thead>
+   <tbody>
+    <tr><td><code>TH GT</code></td><td>Bảng xác nhận giá trị hoàn thành</td><td>KL HĐ / thực hiện / thanh toán / KSDA · đơn giá vật tư, nhân công · thành tiền · chênh lệch · mã hiệu, nhãn hiệu, xuất xứ</td><td>Bảng tiền — nguồn của BB ghi nhận</td></tr>
+    <tr><td><code>TH KHỐI LƯỢNG</code></td><td>Bảng tổng hợp khối lượng</td><td>KL HĐ + PL · KL thực hiện · % hoàn thành so với HĐ+PL</td><td>Thấy ngay hạng mục vượt/thiếu</td></tr>
+    <tr><td><code>DIỄN GIẢI</code></td><td>Bảng diễn giải khối lượng</td><td>Dài · rộng · cao · số cấu kiện · hệ số · KL từng phần · tổng · <b>số bản vẽ</b> (KC-02…)</td><td>Chứng minh từng con số bằng kích thước và bản vẽ</td></tr>
+    <tr><td><code>TK THÉP</code></td><td>Bảng thống kê thép</td><td>Mã · hình dạng · đường kính · số lượng/cấu kiện · chiều dài · kg/m · tổng kg</td><td>Khối lượng cốt thép móng, giằng, nền</td></tr>
+    <tr><td><code>SL ĐÁ 0x4</code></td><td>Bảng khối lượng đá 0x4</td><td>Cao độ hiện trạng · cao độ sau đổ · chiều dày · diện tích ô · khối lượng</td><td>Tôn nền theo lưới cao độ</td></tr>
+    <tr><td><code>SL CÁT</code></td><td>Bảng khối lượng cát san lấp</td><td>Như trên, cho phần xưởng mở rộng</td><td>San lấp</td></tr>
+    <tr><td><code>PL SOÁT XÉT</code></td><td>Bảng soát xét hồ sơ</td><td>Số BB NTVL · nhãn hiệu/NCC theo HĐ và theo hồ sơ · BB giao hàng · CO · CQ · <b>số BB NTCV</b> · bản vẽ</td><td>Mỗi dòng tiền phải trỏ tới biên bản nào — KSNB soát theo bảng này</td></tr>
+    <tr><td><code>NTVL</code></td><td>Bảng khối lượng vật liệu nhập về công trình</td><td>Mã VT · tên · ĐVT · KL · nhãn hiệu · xuất xứ · CO/CQ/phiếu giao hàng/KQTN (gốc hay photo)</td><td>Gom vật liệu theo từng phiếu NTVL</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="band alt" id="ntcv">
+ <div class="in">
+  <h2>Nghiệm thu công việc: mỗi công tác một cặp phiếu yêu cầu + biên bản</h2>
+  <div class="g2">
+   <div class="card">
+    <h3>Phiếu yêu cầu nghiệm thu (PYC)</h3>
+    <p class="small">Số <code>01/PYC/XD</code>. Khung tiêu đề: nhà thầu · dự án · gói thầu · địa điểm. Tích ô <i>Nghiệm thu</i> hoặc <i>Chứng kiến</i>.</p>
+    <ol class="small"><li>Đối tượng nghiệm thu + khu vực thi công</li><li>Thời gian, địa điểm nghiệm thu</li><li>Đánh giá công việc đã thực hiện: nhà thầu đã tự kiểm tra, đối chiếu thiết kế, tiêu chuẩn; hồ sơ đã chuẩn bị đủ</li></ol>
+    <p class="small">Ký: Nhà thầu thi công (yêu cầu) · Giám sát chủ đầu tư (ký nhận)</p>
+   </div>
+   <div class="card">
+    <h3>Biên bản nghiệm thu công việc (NTCV)</h3>
+    <p class="small">Số <code>03/NTCV/XD</code>, trên giấy tiêu đề nhà thầu.</p>
+    <ol class="small"><li>Đối tượng nghiệm thu</li><li>Thời gian bắt đầu – kết thúc, địa điểm</li><li>Thành phần: chủ đầu tư (giám sát), nhà thầu (chỉ huy trưởng)</li><li>Kết luận: chấp nhận nghiệm thu, đồng ý triển khai công việc tiếp theo</li></ol>
+    <p class="small">Ký: Đơn vị thi công · Chủ đầu tư</p>
+   </div>
+  </div>
+  <p class="small mut" style="margin-top:14px">Tập 161 trang mở đầu bằng bìa "Hồ sơ chất lượng công việc xây dựng (phần nghiệm thu công việc xây dựng)", sau đó xếp xen kẽ PYC → NTCV theo số thứ tự. Danh sách dưới đây lấy từ sheet <code>PL SOÁT XÉT</code>.</p>
+  <div class="srch"><input type="search" id="q1" placeholder="Tìm công tác, ví dụ: tôn, bê tông, cửa…" aria-label="Tìm biên bản nghiệm thu công việc"><span class="small mut" id="c1"></span></div>
+  <div class="scroll"><table><thead><tr><th>Số biên bản</th><th>Công tác nghiệm thu</th></tr></thead><tbody id="t1"></tbody></table></div>
+ </div>
+</section>
+
+<section class="band" id="ntvl">
+ <div class="in">
+  <h2>Nghiệm thu vật liệu: 38 bộ, mỗi bộ 4 loại giấy</h2>
+  <div class="g2">
+   <div>
+    <ol>
+     <li><b>Phiếu yêu cầu nghiệm thu</b> <code>01/PYC/VL</code> — đối tượng: vật liệu gì, dùng cho khu vực nào</li>
+     <li><b>Biên bản nghiệm thu vật liệu, thiết bị, sản phẩm chế tạo sẵn trước khi sử dụng</b> <code>01/NTVL</code> — thành phần gồm chủ đầu tư (giám sát), đơn vị sử dụng (cửa hàng trưởng, kiểm soát bán hàng), nhà thầu (chỉ huy trưởng)</li>
+     <li><b>Bảng khối lượng vật liệu – thiết bị – sản phẩm nhập về công trình</b> — STT, tên, ĐVT, khối lượng, nhãn hiệu, model, xuất xứ</li>
+     <li><b>Chứng từ nguồn gốc</b>: hóa đơn VAT (vật tư mua của Hoa Sen), phiếu giao hàng, CO/CQ, chứng chỉ xuất xưởng</li>
+    </ol>
+    <p class="small mut">Vật tư Hoa Sen (thép, ống nhựa, tôn) chủ yếu chứng minh bằng hóa đơn VAT; cọc, bê tông tươi, gạch, thiết bị vệ sinh có phiếu giao hàng / CQ của nhà cung cấp.</p>
+   </div>
+   <div>
+    <div class="srch"><input type="search" id="q2" placeholder="Tìm vật liệu, ví dụ: thép, gạch, PVC…" aria-label="Tìm phiếu nghiệm thu vật liệu"><span class="small mut" id="c2"></span></div>
+    <div class="scroll" style="max-height:520px;overflow-y:auto"><table><thead><tr><th>Phiếu</th><th>Vật liệu</th></tr></thead><tbody id="t2"></tbody></table></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="khac">
+ <div class="in">
+  <h2>Thí nghiệm và hoàn công đi kèm bộ vật liệu</h2>
+  <div class="g2">
+   <div class="card"><h3>Kết quả thí nghiệm</h3><ul class="small"><li><code>KẾT QUẢ THÍ NGHIỆM BÊ TÔNG + BULONG</code> — 11 trang: nén mẫu bê tông, thử bu lông</li><li><code>KQTN_CAT TU NHIEN</code> — 2 trang: chỉ tiêu cát tự nhiên</li></ul><p class="small mut">Đặt cạnh phiếu NTVL của vật liệu tương ứng (bê tông M250 phiếu 08, 13, 25; bu lông phiếu 11; cát phiếu 07, 20).</p></div>
+   <div class="card"><h3>Bản vẽ hoàn công</h3><p class="small"><code>BVHC 20.06.26.dwg</code> — mã bản vẽ KC-xx ghi trong sheet <code>DIỄN GIẢI</code> và <code>PL SOÁT XÉT</code> phải trùng với bản vẽ hoàn công.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="apdung">
+ <div class="in">
+  <h2>Checklist khi làm hồ sơ thanh toán cho công trình mới</h2>
+  <div class="g2">
+   <div>
+    <h3 style="margin-top:0">Trong lúc thi công</h3>
+    <ul class="chk">
+     <li>Đánh số PYC/NTVL, PYC/NTCV liên tục ngay từ ngày đầu; không đợi cuối đợt mới làm</li>
+     <li>Mỗi lô vật tư về: lập NTVL + bảng KL nhập về, giữ hóa đơn, phiếu giao hàng, CO/CQ</li>
+     <li>Mỗi công tác xong: PYC + BB NTCV, ghi rõ khu vực thi công</li>
+     <li>Lấy mẫu thí nghiệm bê tông, cát, bu lông theo đợt đổ</li>
+     <li>Khối lượng vượt hợp đồng → lập biên bản hiện trường phát sinh và xin phụ lục <b>trước</b> khi thanh toán</li>
+    </ul>
+   </div>
+   <div>
+    <h3 style="margin-top:0">Khi chốt đợt thanh toán</h3>
+    <ul class="chk">
+     <li>Điền <code>TH GT</code>, <code>TH KHỐI LƯỢNG</code>, <code>DIỄN GIẢI</code> (kèm mã bản vẽ)</li>
+     <li>Điền <code>PL SOÁT XÉT</code>: mỗi dòng có khối lượng phải có số NTCV và NTVL</li>
+     <li>In bảng XNKL, đóng dấu giáp lai, đóng bìa</li>
+     <li>Nộp KSNB → nhận BB ghi nhận → xuất hóa đơn đúng số ghi nhận</li>
+     <li>Lập tờ trình + 2 giấy ĐNTT theo công thức trong hợp đồng; kiểm tra bằng chữ</li>
+     <li>Sửa hết dữ liệu công trình cũ trong file mẫu (tên gói thầu, số HĐ, sheet <code>ĐNTT A V</code>)</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band alt">
+ <div class="in">
+  <p>Tổng hợp từ thư mục <code>Công trình tôn hoa sen/Mẫu</code>. Số CMND, số tài khoản, mã nhân viên và tên người ký trong bộ mẫu đã được lược bỏ khỏi trang này. File gốc vẫn ở OneDrive.</p>
+ </div>
+</footer>
+
+<script>
+{
+const G=[
+ ["A. Công tác ban đầu",168.0,50.0,50.0],
+ ["B.I Kết cấu nhà xưởng",1581.1,1571.4,1109.1],
+ ["B.II Hoàn thiện phòng bán hàng",93.3,0,0],
+ ["B.III Xây dựng khu sinh hoạt",213.8,220.1,169.5],
+ ["C. Cải tạo nhà kho",126.0,121.1,110.4],
+ ["D.I Hệ thống điện",207.0,0,0],
+ ["D.II Điều hòa không khí",26.3,0,0],
+ ["D.III Cấp thoát nước",76.5,23.4,8.7],
+ ["D.IV PCCC, chống sét, báo cháy",115.9,0,0],
+ ["Tổng cộng chưa VAT",2607.9,1986.0,1447.7]
+];
+const mx=1600,f=x=>x.toLocaleString('vi-VN',{maximumFractionDigits:1});
+document.getElementById('bars').innerHTML=G.map(([n,h,t,k],i)=>{
+ const last=i===G.length-1,s=last?h:mx,p=x=>Math.min(100,x/s*100);
+ return `<div class="bar"><h4>${n}<span>HĐ ${f(h)} · khai ${f(t)} · ghi nhận <b style="color:var(--y)">${f(k)}</b></span></h4><div class="trk"><div class="h" style="width:${p(h)}%"></div><div class="th" style="width:${p(t)}%"></div><div class="k" style="width:${p(k)}%"></div></div></div>`}).join('');
+
+const NT=[["01","Tháo dỡ, đập phá, dọn dẹp mặt bằng khu cải tạo"],["02","CCLD tấm đan BTCT dày 100mm (nhà kho)"],["03","Cung cấp, thi công ép cọc"],["04","Đập bê tông đầu cọc"],["06","Đào đất hố móng, đà kiềng"],["07","Ván khuôn lót móng, đà kiềng"],["08","Bê tông lót móng M100"],["10","Ván khuôn móng, dầm móng, đà kiềng, cổ cột, cột"],["11","Cốt thép móng, dầm móng, đà kiềng, cổ cột, cột"],["12","Bê tông móng, dầm móng, cổ cột M250"],["13","Lấp đất móng, đà kiềng K≥95"],["14","Chuyển đất thừa đi đổ"],["15","Kết cấu thép cột, kèo, giằng, bản mã, sơn 1 lót 2 phủ"],["16","Bu lông neo M20 L=750"],["17","Bu lông liên kết cường độ cao M18"],["18","Xà gồ, thép hộp mạ kẽm"],["19","Ty giằng xà gồ D12"],["20","Hệ giằng ROD D20"],["21","Tôn mái 9 sóng 0,5mm MYL06"],["22","Tôn vách 9 sóng 0,5mm MYL06"],["23","Diềm tôn các loại (úp nóc, đầu hồi, góc)"],["24","Máng xối inox 304 dày 0,8mm"],["25","Xây tường 200 gạch ống VM75"],["26","Trát tường ngoài nhà"],["27","Trát tường trong nhà"],["28","Tôn nhựa lấy sáng"],["29","Louver 800x1600"],["30","Xây tường 100 gạch ống VM75"],["31","Bê tông lanh tô, giằng tường M250"],["32","Cốp pha lanh tô, giằng tường"],["33","Cốt thép lanh tô, giằng tường, cột"],["34","Lam trang trí thông gió 0,3x0,6m"],["35","Trát tường trong nhà (khu sinh hoạt)"],["36","Cán vữa dày 3–5cm"],["37","Lát gạch 600x600 bóng mặt"],["38","Lát gạch 300x300 chống trượt"],["39","Ốp gạch 300x600 bếp, nhà NV, WC"],["40","Xà gồ thép hộp mạ kẽm (khu sinh hoạt)"],["41","Trần nhựa PIMA PC-24 khung nổi"],["42","Tôn nền đá 0x4 đầm chặt K95"],["43","Trải ni lông chống mất nước 0,15mm"],["44","Cốt thép nền"],["45","Bê tông nền M250"],["46","Xoa sika màu xám 5kg/m²"],["47","Sikafloor Chapdur"],["48","Chèn Sikaflex 10x20"],["49","Chèn Sikaflex 10x20, dưới chèn xốp"],["50","Sika Grout chân cột"],["51","Bả matic 2 lớp tường trong"],["52","Sơn nước 1 lót 2 phủ trần, tường trong"],["53","Khung thép hộp ốp đá lavabo"],["54","Ốp đá granite lavabo"],["55","Tấm đan mặt bếp dày 100mm"],["56","Cửa đi khung thép hộp, kính mờ"],["57","Cửa đi nhôm hệ 55"],["58","Cửa sổ lùa nhôm kính"],["59","Cửa sổ nhôm hệ 55"],["60","Khung bảo vệ thép hộp"],["61","Cửa tủ bếp nhôm kính"],["62","Hút hầm bể tự hoại"],["63","Tôn nền đá 0x4 (nhà kho)"],["64","Ván khuôn móng (nhà kho)"],["65","Cốt thép móng (nhà kho)"],["66","Trải ni lông (nhà kho)"],["67","Bê tông móng M250 (nhà kho)"],["68","Xí bệt + vòi xịt + bộ chia"],["69","Lavabo + bộ xả"],["70","Gương soi"],["71","Vòi nước + vòi sen"],["72","Phễu thu sàn inox 304"],["73","Chậu rửa chén + vòi + bộ xả"],["74","Bồn nước inox 304 1000 lít"],["75","Bơm cấp nước"]];
+const VL=[["01","Thép tròn xây dựng D10"],["02","Cọc ly tâm DUL D300, cọc vuông 250x250"],["03","Thép tròn, dây điện 2x4,0, sơn dầu, sơn lót"],["04","Thép tròn Ø6–D18, thép V"],["05","Ống và phụ kiện PVC-U D21–D168"],["06","Thép tròn, thép hình, thép hộp mạ kẽm, thép V, sơn"],["07","Xi măng PCB40, cát xây tô, gạch ống, ván khuôn, cừ tràm, đá 1x2"],["08","Bê tông M250"],["09","Thép hình, bản mã, thép tròn"],["10","Máng xối inox 304"],["11","Bu lông neo M20x850, đai ốc, long đền, bu lông M10"],["12","Thép tròn xây dựng"],["13","Bê tông M250"],["14","Gạch granite 600x600, 300x300, 300x600, 800x800"],["15","Thép tròn, thép hộp mạ kẽm, vít"],["16","Tôn nhựa lấy sáng, tôn lạnh màu MYL06 0,5mm"],["17","Thép hộp mạ kẽm, thép V"],["18","Thiết bị vệ sinh (bồn cầu, lavabo, vòi, chậu rửa, thoát sàn), bồn nước inox"],["19","Tôn lạnh màu MYL06 0,5mm, vít"],["20","Cát san lấp"],["21","Đá 0x4"],["22","Đá 0x4"],["23","Sika Grout 214-11, Sikafloor Chapdur, Sikaflex-140"],["24","Sen tắm, gương soi"],["25","Bê tông M250, phụ gia R7"],["26","Gạch granite 300x600, thép hộp mạ kẽm"],["27","Thép hộp, thép V, tôn lạnh màu, vít"],["28","Thép hộp mạ kẽm, sơn, vít"],["29","Ống và phụ kiện PVC-U, keo"],["30","Tấm trần PC24, khung trần nổi, ty treo"],["31","Ni lông, bu lông neo, ty D12, cáp ROD 20, lam gió"],["32","Cáp thép, tăng đơ, cùm treo ống, phễu thu máng xối, ống HDPE, đá granite"],["33","Cửa đi sắt, cửa đi/cửa sổ nhôm Xingfa, cửa tủ bếp"],["34","MCB, RCBO, tủ điện"],["35","Máng cáp + nắp, co, tê, ty ren, phụ kiện"],["36","Máy bơm, phao cơ, phao điện"],["37","Phụ kiện PVC D168, keo"],["38","Louver"]];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nrm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase();
+function bind(q,t,c,data,suf){
+ const qi=document.getElementById(q),tb=document.getElementById(t),ct=document.getElementById(c);
+ const draw=()=>{const k=nrm(qi.value.trim());const r=data.filter(([a,b])=>!k||nrm(a+' '+b).includes(k));
+  tb.innerHTML=r.map(([a,b])=>`<tr><td style="white-space:nowrap"><code>${esc(a+suf)}</code></td><td>${esc(b)}</td></tr>`).join('')||'<tr><td colspan="2" class="mut">Không có kết quả</td></tr>';
+  ct.textContent=r.length+' / '+data.length+' biên bản'};
+ qi.addEventListener('input',draw);draw();
+}
+bind('q1','t1','c1',NT,'/NTCV/XD');
+bind('q2','t2','c2',VL.map(([a,b])=>['NTVL '+a,b]),'');
+}
+</script>
+</body>
+</html>

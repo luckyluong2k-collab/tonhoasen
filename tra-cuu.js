@@ -467,15 +467,16 @@
       $$('[data-view]').forEach(a => { if (a.dataset.view === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
       if (lastView) scrollTo(0, 0);
       lastView = view;
-      document.title = `${{ tmcg: 'Tra TMCG', 'ban-ve': 'Bản vẽ', 'theo-doi': 'Theo dõi thi công', '3d': 'Mô hình 3D' }[view]} - Hoa Sen Home Phủ Lý`;
+      document.title = `${{ tmcg: 'Tra TMCG', 'ban-ve': 'Bản vẽ', 'theo-doi': 'Theo dõi thi công', '3d': 'Mô hình 3D', mau: 'Hồ sơ mẫu' }[view]} - Hoa Sen Home Phủ Lý`;
     }
     if (view !== 'tmcg') closeDrawer(true);
     if (!silent && view === '3d' && !frame.getAttribute('src')) show3D(cur3d, { push: false });
+    if (view === 'mau') { const mf = $('#mauFrame'); if (mf && !mf.getAttribute('src')) mf.src = './ho-so-mau.html'; }
   }
   function route() {
     if (quiet) return;
     const [v, arg] = location.hash.replace(/^#/, '').split('/');
-    const map = { '': 'tmcg', dashboard: 'tmcg', 'tab-dashboard': 'tmcg', boq: 'tmcg', 'tab-boq': 'tmcg', tmcg: 'tmcg', gallery: 'ban-ve', 'tab-gallery': 'ban-ve', 'ban-ve': 'ban-ve', 'theo-doi': 'theo-doi', '3d': '3d', 'mo-hinh': '3d' };
+    const map = { '': 'tmcg', dashboard: 'tmcg', 'tab-dashboard': 'tmcg', boq: 'tmcg', 'tab-boq': 'tmcg', tmcg: 'tmcg', gallery: 'ban-ve', 'tab-gallery': 'ban-ve', 'ban-ve': 'ban-ve', 'theo-doi': 'theo-doi', '3d': '3d', 'mo-hinh': '3d', mau: 'mau' };
     const view = map[v] || 'tmcg';
     if (view !== 'ban-ve' || !arg) closeViewer(true);
     go(view, { silent: view === '3d' && !!arg });
